@@ -120,7 +120,7 @@ class TestEditorGui:
         # assert testobj.css_menu_text == 'Add &Stylesheet'
         assert capsys.readouterr().out == ("called MenuBar.__init__ with args ()\n"
                                            "called Editor.get_menulist\n"
-                                           "called Frame.SetMenuBar with args (A MenuBar,)\n")
+                                           "called EditorGui.SetMenuBar with args (A MenuBar,)\n")
         testobj.editor.get_menulist = mock_get_2
         testobj.create_menu()
         assert testobj.contextmenu_items == [('M', '&Edit'), ('A', ('aa', 'callback1', 'aaaaaa')),
@@ -139,22 +139,22 @@ class TestEditorGui:
                 "called menubar.Append with args (A Menu, 'xxx')\n"
                 "called Menu.__init__ with args ()\n"
                 "called MenuItem.__init__ with args (A Menu, -1, 'aa\\tAlt+A', 'aaaaaa') {}\n"
-                f"called Frame.Bind with args ({testee.wx.EVT_MENU}, 'callback1')\n"
-                "called menu.Append with args MockMenuItem\n"
+                f"called EditorGui.Bind with args ({testee.wx.EVT_MENU}, 'callback1') {{}}\n"
+                "called menu.Append with args MenuItem\n"
                 "called MenuItem.__init__ with args (A Menu, -1, 'bb\\tB', 'bbbbbb') {}\n"
-                f"called Frame.Bind with args ({testee.wx.EVT_MENU}, 'callback2')\n"
-                "called menu.Append with args MockMenuItem\n"
+                f"called EditorGui.Bind with args ({testee.wx.EVT_MENU}, 'callback2') {{}}\n"
+                "called menu.Append with args MenuItem\n"
                 "called MenuItem.__init__ with args (A Menu, -1, 'cc\\tCtrl+C', 'cccccc') {}\n"
-                f"called Frame.Bind with args ({testee.wx.EVT_MENU}, 'callback3')\n"
-                "called menu.Append with args MockMenuItem\n"
+                f"called EditorGui.Bind with args ({testee.wx.EVT_MENU}, 'callback3') {{}}\n"
+                "called menu.Append with args MenuItem\n"
                 "called menubar.Append with args (A Menu, '&Edit')\n"
                 "called Menu.__init__ with args ()\n"
                 "called MenuItem.__init__ with args"
                 " (A Menu, -1, 'Advance selection...', 'xxx', 1) {}\n"
-                "called menu.Append with args MockMenuItem\n"
+                "called menu.Append with args MenuItem\n"
                 "called MenuItem.__init__ with args (A Menu, -1, 'qq\\tCtrl+Q', 'qqqq') {}\n"
-                f"called Frame.Bind with args ({testee.wx.EVT_MENU}, 'callback0')\n"
-                "called menu.Append with args MockMenuItem\n"
+                f"called EditorGui.Bind with args ({testee.wx.EVT_MENU}, 'callback0') {{}}\n"
+                "called menu.Append with args MenuItem\n"
                 "called menubar.Append with args (A Menu, '&View')\n"
                 "called Menu.__init__ with args ()\n"
                 "called menu.AppendSeparator with args ()\n"
@@ -162,14 +162,14 @@ class TestEditorGui:
                 "called Menu.__init__ with args ()\n"
                 "called MenuItem.__init__ with args"
                 " (A Menu, -1, 'Add &DTD\\tShift+Ctrl+Alt+D', 'ddddd') {}\n"
-                f"called Frame.Bind with args ({testee.wx.EVT_MENU}, 'callback5')\n"
-                "called menu.Append with args MockMenuItem\n"
+                f"called EditorGui.Bind with args ({testee.wx.EVT_MENU}, 'callback5') {{}}\n"
+                "called menu.Append with args MenuItem\n"
                 "called MenuItem.__init__ with args"
                 " (A Menu, -1, 'Add &Stylesheet\\tShift+Ctrl+Alt+E', 'eeeee') {}\n"
-                f"called Frame.Bind with args ({testee.wx.EVT_MENU}, 'callback6')\n"
-                "called menu.Append with args MockMenuItem\n"
+                f"called EditorGui.Bind with args ({testee.wx.EVT_MENU}, 'callback6') {{}}\n"
+                "called menu.Append with args MenuItem\n"
                 "called menubar.Append with args (A Menu, '&HTML')\n"
-                "called Frame.SetMenuBar with args (A MenuBar,)\n")
+                "called EditorGui.SetMenuBar with args (A MenuBar,)\n")
 
     def test_create_splitter(self, monkeypatch, capsys):
         """unittest for EditorGui.create_splitter
@@ -212,7 +212,7 @@ class TestEditorGui:
         assert isinstance(testobj.sb, testee.wx.StatusBar)
         assert capsys.readouterr().out == (
             f"called StatusBar.__init__ with args ({testobj},)\n"
-            f"called Frame.GetStatusBar with args ({testobj.sb},)\n")
+            f"called EditorGui.GetStatusBar with args ({testobj.sb},)\n")
 
     def test_finalize_display(self, monkeypatch, capsys):
         """unittest for EditorGui.create_finalize_display
@@ -231,9 +231,9 @@ class TestEditorGui:
         assert capsys.readouterr().out == (
                 f"called splitter.SplitVertically with args ({testobj.tree}, {testobj.html})\n"
                 "called splitter.SetSashPosition with args (400, True)\n"
-                "called tree.SetFocus\n"
+                "called Tree.SetFocus\n"
                 "called menuitem.Check with arg True\n"
-                "called frame.Show with args (True,)\n")
+                "called EditorGui.Show with args (True,)\n")
 
     def test_go(self, monkeypatch, capsys):
         """unittest for EditorGui.go
@@ -250,15 +250,15 @@ class TestEditorGui:
         monkeypatch.setattr(testee.wx.Frame, 'Close', mockwx.MockFrame.Close)
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.close()
-        assert capsys.readouterr().out == "called Frame.Close with arg False\n"
+        assert capsys.readouterr().out == "called EditorGui.Close with arg False\n"
 
     def test_get_screen_title(self, monkeypatch, capsys):
         """unittest for EditorGui.get_screen_title
         """
         monkeypatch.setattr(testee.wx.Frame, 'GetTitle', mockwx.MockFrame.GetTitle)
         testobj = self.setup_testobj(monkeypatch, capsys)
-        assert testobj.get_screen_title() == "frame title"
-        assert capsys.readouterr().out == "called Frame.GetTitle with args ()\n"
+        assert testobj.get_screen_title() == "EditorGui title"
+        assert capsys.readouterr().out == "called EditorGui.GetTitle with args ()\n"
 
     def test_set_screen_title(self, monkeypatch, capsys):
         """unittest for EditorGui.set_screen_title
@@ -266,7 +266,7 @@ class TestEditorGui:
         monkeypatch.setattr(testee.wx.Frame, 'SetTitle', mockwx.MockFrame.SetTitle)
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.set_screen_title('title')
-        assert capsys.readouterr().out == ("called Frame.SetTitle with args ('title',)\n")
+        assert capsys.readouterr().out == ("called EditorGui.SetTitle with args ('title',)\n")
 
     def test_get_element_text(self, monkeypatch, capsys):
         """unittest for EditorGui.get_element_text
@@ -417,7 +417,7 @@ class TestEditorGui:
         testobj.tree = mockwx.MockTree()
         assert capsys.readouterr().out == "called Tree.__init__ with args () {}\n"
         testobj.addtreetop('fname', 'titel')
-        assert capsys.readouterr().out == ("called Frame.SetTitle with args ('titel',)\n"
+        assert capsys.readouterr().out == ("called EditorGui.SetTitle with args ('titel',)\n"
                                            "called tree.DeleteAllItems\n"
                                            "called tree.AddRoot with args ('fname',)\n"
                                            "called tree.AppendItem with args"
@@ -506,7 +506,7 @@ class TestEditorGui:
                 "called tree.GetSelection\n"
                 "called tree.GetBoundingRect with args ('selection',) {'textOnly': True}\n"
                 "called Menu.__init__ with args ()\n"
-                "called Frame.PopupMenu with args (A Menu,) {'pos': (6, 8)}\n"
+                "called EditorGui.PopupMenu with args (A Menu,) {'pos': (6, 8)}\n"
                 "called menu.Destroy\n")
         testobj.contextmenu_items = [('A', ('xxx', 'yyy', 'zzz')), ('M', 'xxx'), ('', '')]
         testobj.contextmenu()
@@ -516,12 +516,12 @@ class TestEditorGui:
                 "called Menu.__init__ with args ()\n"
                 "called MenuItem.__init__ with args"
                 f" (A Menu, {testee.wx.ID_ANY}, 'xxx', 'zzz') {{}}\n"
-                f"called Frame.Bind with args ({testee.wx.EVT_MENU}, 'yyy')\n"
-                "called menu.Append with args MockMenuItem\n"
+                f"called EditorGui.Bind with args ({testee.wx.EVT_MENU}, 'yyy') {{}}\n"
+                "called menu.Append with args MenuItem\n"
                 "called Menu.__init__ with args ()\n"
                 "called menu.AppendSubMenu with args (A Menu, 'xxx')\n"
                 "called menu.AppendSeparator with args ()\n"
-                "called Frame.PopupMenu with args (A Menu,) {'pos': (6, 8)}\n"
+                "called EditorGui.PopupMenu with args (A Menu,) {'pos': (6, 8)}\n"
                 "called menu.Destroy\n")
 
     def test_ask_how_to_continue(self, monkeypatch, capsys):
@@ -597,7 +597,7 @@ class TestEditorGui:
                                            "called WebView.New\n")
         testobj.refresh_preview('soup %SOUP-ENCODING%')
         assert capsys.readouterr().out == ("called WebView.SetPage with args ('soup utf-8', '')\n"
-                                           "called tree.SetFocus\n")
+                                           "called Tree.SetFocus\n")
 
     def test_do_delete_item(self, monkeypatch, capsys):
         """unittest for EditorGui.do_delete_item
@@ -724,12 +724,15 @@ class TestVisualTree:
         parent = types.SimpleNamespace(Parent='parent')
         testobj = testee.VisualTree(parent)
         assert capsys.readouterr().out == (
-            f"called Tree.__init__ with args ({parent},) {{'style': 2053}}\n"
-            f"called tree.Bind with args ({testee.wx.EVT_TREE_BEGIN_DRAG},"
-            f" {testobj.OnBeginDrag})\n"
-            f"called tree.Bind with args ({testee.wx.EVT_LEFT_DCLICK}, {testobj.on_leftdclick})\n"
-            f"called tree.Bind with args ({testee.wx.EVT_RIGHT_DOWN}, {testobj.on_rightdown})\n"
-            f"called tree.Bind with args ({testee.wx.EVT_KEY_DOWN}, {testobj.on_key})\n")
+            f"called VisualTree.__init__ with args ({parent},) {{'style': 2053}}\n"
+            f"called VisualTree.Bind with args"
+            f" ({testee.wx.EVT_TREE_BEGIN_DRAG}, {testobj.OnBeginDrag}) {{}}\n"
+            "called VisualTree.Bind with args"
+            f" ({testee.wx.EVT_LEFT_DCLICK}, {testobj.on_leftdclick}) {{}}\n"
+            "called VisualTree.Bind with args"
+            f" ({testee.wx.EVT_RIGHT_DOWN}, {testobj.on_rightdown}) {{}}\n"
+            "called VisualTree.Bind with args"
+            f" ({testee.wx.EVT_KEY_DOWN}, {testobj.on_key}) {{}}\n")
 
     def test_on_leftdclick(self, monkeypatch, capsys):
         """unittest for VisualTree.on_leftdclick
@@ -1038,18 +1041,18 @@ def test_ask_for_text(monkeypatch, capsys):
     monkeypatch.setattr(testee.wx, 'TextEntryDialog', mockwx.MockTextDialog)
     assert testee.ask_for_text('parent', 'title', 'caption') == ""
     assert capsys.readouterr().out == (
-            "called TextDialog.__init__ with args ('caption', 'title') {}\n"
+            "called TextDialog.__init__ with args parent ('caption', 'title') {}\n"
             "called TextDialog.ShowModal\n")
     monkeypatch.setattr(mockwx.MockTextDialog, 'ShowModal', mock_show)
     assert testee.ask_for_text('parent', 'title', 'caption') == ""
     assert capsys.readouterr().out == (
-            "called TextDialog.__init__ with args ('caption', 'title') {}\n"
+            "called TextDialog.__init__ with args parent ('caption', 'title') {}\n"
             "called TextDialog.ShowModal\n"
             "called TextDialog.GetValue\n")
     monkeypatch.setattr(mockwx.MockTextDialog, 'GetValue', mock_get)
     assert testee.ask_for_text('parent', 'title', 'caption') == "xxx"
     assert capsys.readouterr().out == (
-            "called TextDialog.__init__ with args ('caption', 'title') {}\n"
+            "called TextDialog.__init__ with args parent ('caption', 'title') {}\n"
             "called TextDialog.ShowModal\n"
             "called TextDialog.GetValue\n")
 
@@ -1154,7 +1157,7 @@ def test_ask_for_filename(monkeypatch, capsys, tmp_path):
     monkeypatch.setattr(mockwx.MockFileDialog, 'ShowModal', mock_show)
     assert testee.ask_for_filename('parent', loc, 'mask', 'message', 'style') == ""
     assert capsys.readouterr().out == (
-            "called FileDialog.__init__ with args"
+            "called FileDialog.__init__ with args parent"
             f" () {{'message': 'message', 'defaultDir': '{loc}', 'defaultFile': '',"
             " 'wildcard': 'mask', 'style': 'style'}\n"
             "called FileDialog.ShowModal\n")
@@ -1164,7 +1167,7 @@ def test_ask_for_filename(monkeypatch, capsys, tmp_path):
     monkeypatch.setattr(mockwx.MockFileDialog, 'ShowModal', mock_show_2)
     assert testee.ask_for_filename('parent', loc, 'mask', 'message', 'style') == "dirname/filename"
     assert capsys.readouterr().out == (
-            "called FileDialog.__init__ with args"
+            "called FileDialog.__init__ with args parent"
             f" () {{'message': 'message', 'defaultDir': '{tmp_path}', 'defaultFile': 'testfile',"
             " 'wildcard': 'mask', 'style': 'style'}\n"
             "called FileDialog.ShowModal\n"
@@ -1209,13 +1212,14 @@ class TestEditDialogGui:
         assert testobj.master == 'master'
         assert isinstance(testobj.vbox, testee.wx.BoxSizer)
         assert capsys.readouterr().out == (
-                "called Dialog.__init__ with args () {'title': 'title', 'style': 536877120}\n"
+                "called EditDialogGui.__init__ with args"
+                " parent () {'title': 'title', 'style': 536877120}\n"
                 "called BoxSizer.__init__ with args (8,)\n"
-                "called dialog.SetSizer with args (vert sizer,)\n"
-                "called dialog.SetAutoLayout with args (True,)\n"
+                "called EditDialogGui.SetSizer with args (vert sizer,)\n"
+                "called EditDialogGui.SetAutoLayout with args (True,)\n"
                 f"called vert sizer.Fit with args ({testobj},)\n"
                 f"called vert sizer.SetSizeHints with args ({testobj},)\n"
-                "called dialog.Layout with args ()\n")
+                "called EditDialogGui.Layout with args ()\n")
 
     def test_add_topline(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_topline
@@ -1227,7 +1231,7 @@ class TestEditDialogGui:
         assert isinstance(testobj.add_topline(), testee.wx.BoxSizer)
         assert capsys.readouterr().out == (
                 "called BoxSizer.__init__ with args (4,)\n"
-                "called  sizer.Add with args MockBoxSizer (0, 368, 20)\n")
+                "called  sizer.Add with args BoxSizer (0, 368, 20)\n")
 
     def test_add_label(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_label
@@ -1239,7 +1243,7 @@ class TestEditDialogGui:
         testobj.add_label(topline, 'text')
         assert capsys.readouterr().out == (
                 f"called StaticText.__init__ with args ({testobj},) {{'label': 'text'}}\n"
-                "called  sizer.Add with args MockStaticText (0, 2048)\n")
+                "called  sizer.Add with args StaticText (0, 2048)\n")
 
     def test_add_textinput(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_textinput
@@ -1251,8 +1255,8 @@ class TestEditDialogGui:
         assert isinstance(testobj.add_textinput(topline, 'text', 'width'), testee.wx.TextCtrl)
         assert capsys.readouterr().out == (
                 f"called TextCtrl.__init__ with args ({testobj},) {{'size': ('width', -1)}}\n"
-                "called text.SetValue with args ('text',)\n"
-                "called  sizer.Add with args MockTextCtrl (0, 2048)\n")
+                "called TextCtrl.SetValue with arg `text`\n"
+                "called  sizer.Add with args TextCtrl (0, 2048)\n")
 
     def test_add_checkbox(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_checkbox
@@ -1265,7 +1269,7 @@ class TestEditDialogGui:
         assert capsys.readouterr().out == (
                 f"called CheckBox.__init__ with args ({testobj},) {{'label': 'text'}}\n"
                 "called checkbox.SetValue with args ('state',)\n"
-                "called  sizer.Add with args MockCheckBox (0, 2048)\n")
+                "called  sizer.Add with args CheckBox (0, 2048)\n")
 
     def test_add_content_section(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_content_section
@@ -1279,7 +1283,7 @@ class TestEditDialogGui:
         assert capsys.readouterr().out == (
                 f"called StaticBox.__init__ with args ({testobj}, -1) {{}}\n"
                 f"called BoxSizer.__init__ with args ({testobj.frm}, 8)\n"
-                "called  sizer.Add with args MockBoxSizer (1, 8432, 5)\n")
+                "called  sizer.Add with args BoxSizer (1, 8432, 5)\n")
 
     def test_add_table_to_section(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_table_to_section
@@ -1315,8 +1319,8 @@ class TestEditDialogGui:
                 # "called Grid.SetColSize with args (1, 88)\n"
                 "called wx.SystemSettings.__init__\n"
                 "called SystemSettings.GetColour with args (17,)\n"
-                "called hori sizer.Add with args MockGrid (1, 8192)\n"
-                "called  sizer.Add with args MockBoxSizer (1, 8432, 5)\n")
+                "called hori sizer.Add with args Grid (1, 8192)\n"
+                "called  sizer.Add with args BoxSizer (1, 8432, 5)\n")
         result = testobj.add_table_to_section(
                 section, ['xx', 'yy'], {'attr': 'val', 'style': 'qq', 'styledata': 'rr'})
         assert isinstance(result, testee.wxgrid.Grid)
@@ -1357,8 +1361,8 @@ class TestEditDialogGui:
                 "called Grid.SetCellTextColour with args (-1, 0, 'grey')\n"
                 "called Grid.SetReadOnly with args (-1, 1, True)\n"
                 "called Grid.SetCellTextColour with args (-1, 1, 'grey')\n"
-                "called hori sizer.Add with args MockGrid (1, 8192)\n"
-                "called  sizer.Add with args MockBoxSizer (1, 8432, 5)\n")
+                "called hori sizer.Add with args Grid (1, 8192)\n"
+                "called  sizer.Add with args BoxSizer (1, 8432, 5)\n")
 
     def test_add_buttons_to_section(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_buttons_to_section
@@ -1371,7 +1375,7 @@ class TestEditDialogGui:
         testobj.master = types.SimpleNamespace(style_text='styletext')
         testobj.add_buttons_to_section(section, [])
         assert capsys.readouterr().out == ("called BoxSizer.__init__ with args (4,)\n"
-                                           "called  sizer.Add with args MockBoxSizer (0, 496, 1)\n")
+                                           "called  sizer.Add with args BoxSizer (0, 496, 1)\n")
         result = testobj.add_buttons_to_section(section, [('xx', 'callback1'), ('yy', 'callback2')])
         assert result == []
         assert not testobj.check_changes
@@ -1379,11 +1383,11 @@ class TestEditDialogGui:
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called Button.__init__ with args ({testobj},) {{'label': 'xx'}}\n"
                 f"called Button.Bind with args ({testee.wx.EVT_BUTTON}, 'callback1') {{}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 1)\n"
+                "called hori sizer.Add with args Button (0, 8432, 1)\n"
                 f"called Button.__init__ with args ({testobj},) {{'label': 'yy'}}\n"
                 f"called Button.Bind with args ({testee.wx.EVT_BUTTON}, 'callback2') {{}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 1)\n"
-                "called  sizer.Add with args MockBoxSizer (0, 496, 1)\n")
+                "called hori sizer.Add with args Button (0, 8432, 1)\n"
+                "called  sizer.Add with args BoxSizer (0, 496, 1)\n")
         result = testobj.add_buttons_to_section(section, [('styletext', 'callback')])
         assert len(result) == 1
         assert isinstance(result[0], testee.wx.Button)
@@ -1392,8 +1396,8 @@ class TestEditDialogGui:
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called Button.__init__ with args ({testobj},) {{'label': 'styletext'}}\n"
                 f"called Button.Bind with args ({testee.wx.EVT_BUTTON}, 'callback') {{}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 1)\n"
-                "called  sizer.Add with args MockBoxSizer (0, 496, 1)\n")
+                "called hori sizer.Add with args Button (0, 8432, 1)\n"
+                "called  sizer.Add with args BoxSizer (0, 496, 1)\n")
 
     def test_add_textinput_to_section(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_textinput_to_section
@@ -1409,9 +1413,9 @@ class TestEditDialogGui:
                 "called BoxSizer.__init__ with args (4,)\n"
                 "called TextCtrl.__init__ with args"
                 f" ({testobj},) {{'size': ('width', 'height'), 'style': 32}}\n"
-                "called text.SetValue with args ('text',)\n"
-                "called hori sizer.Add with args MockTextCtrl (1, 8432, 5)\n"
-                "called  sizer.Add with args MockBoxSizer (1, 8304, 20)\n")
+                "called TextCtrl.SetValue with arg `text`\n"
+                "called hori sizer.Add with args TextCtrl (1, 8432, 5)\n"
+                "called  sizer.Add with args BoxSizer (1, 8304, 20)\n")
 
     def test_add_text_to_section(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_text_to_section
@@ -1423,7 +1427,7 @@ class TestEditDialogGui:
         testobj.add_text_to_section(section, 'text')
         assert capsys.readouterr().out == (
                 f"called StaticText.__init__ with args ({testobj},) {{'label': 'text'}}\n"
-                "called  sizer.Add with args MockStaticText (0, 64, 10)\n")
+                "called  sizer.Add with args StaticText (0, 64, 10)\n")
 
     def test_add_radiobutton_to_section(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_radiobutton_to_section
@@ -1440,13 +1444,13 @@ class TestEditDialogGui:
         assert capsys.readouterr().out == (
                 "called RadioButton.__init__ with args"
                 f" ({testobj},) {{'label': 'text', 'style': 4}}\n"
-                "called  sizer.Add with args MockRadioButton (0, 240, 2)\n")
+                "called  sizer.Add with args RadioButton (0, 240, 2)\n")
         result = testobj.add_radiobutton_to_section(section, 'text', False, True)
         assert isinstance(result, testee.wx.RadioButton)
         assert capsys.readouterr().out == (
                 f"called RadioButton.__init__ with args ({testobj},) {{'label': 'text'}}\n"
                 "called radiobutton.SetValue with args (True,)\n"
-                "called  sizer.Add with args MockRadioButton (0, 240, 2)\n")
+                "called  sizer.Add with args RadioButton (0, 240, 2)\n")
 
     def test_add_buttons_to_bottom(self, monkeypatch, capsys):
         """unittest for EditDialogGui.add_buttons_to_bottom
@@ -1463,19 +1467,19 @@ class TestEditDialogGui:
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called Button.__init__ with args ({testobj},) {{'id': 5003}}\n"
                 # f"called Button.Bind with args ({testee.wx.EVT_BUTTON}, {testobj.on_ok}) {{}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 2)\n"
+                "called hori sizer.Add with args Button (0, 8432, 2)\n"
                 f"called Button.__init__ with args ({testobj},) {{'id': 5101}}\n"
                 # "called Button.Bind with args"
                 # f" ({testee.wx.EVT_BUTTON}, {testobj.on_cancel}) {{}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 2)\n"
-                "called dialog.SetAffirmativeId with args (5003,)\n"
-                "called  sizer.Add with args MockBoxSizer (0, 2480, 20)\n")
+                "called hori sizer.Add with args Button (0, 8432, 2)\n"
+                "called EditDialogGui.SetAffirmativeId with args (5003,)\n"
+                "called  sizer.Add with args BoxSizer (0, 2480, 20)\n")
 
     def test_set_focus_to(self, monkeypatch, capsys):
         """unittest for EditDialogGui.set_focus_to
         """
         widget = mockwx.MockControl()
-        assert capsys.readouterr().out == "called Control.__init__\n"
+        assert capsys.readouterr().out == "called Control.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.set_focus_to(widget)
         assert capsys.readouterr().out == "called Control.SetFocus\n"
@@ -1539,8 +1543,8 @@ class TestEditDialogGui:
         field = mockwx.MockTextCtrl()
         assert capsys.readouterr().out == "called TextCtrl.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
-        assert testobj.get_textinput_value(field) == "value from textctrl"
-        assert capsys.readouterr().out == "called text.GetValue\n"
+        assert testobj.get_textinput_value(field) == "value from TextCtrl"
+        assert capsys.readouterr().out == "called TextCtrl.GetValue\n"
 
     def test_get_textarea_contents(self, monkeypatch, capsys):
         """unittest for EditDialogGui.get_textarea_contents
@@ -1548,8 +1552,8 @@ class TestEditDialogGui:
         field = mockwx.MockTextCtrl()
         assert capsys.readouterr().out == "called TextCtrl.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
-        assert testobj.get_textarea_contents(field) == "value from textctrl"
-        assert capsys.readouterr().out == "called text.GetValue\n"
+        assert testobj.get_textarea_contents(field) == "value from TextCtrl"
+        assert capsys.readouterr().out == "called TextCtrl.GetValue\n"
 
     def test_get_checkbox_state(self, monkeypatch, capsys):
         """unittest for EditDialogGui.get_checkbox_state
@@ -1557,7 +1561,7 @@ class TestEditDialogGui:
         field = mockwx.MockCheckBox()
         assert capsys.readouterr().out == "called CheckBox.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
-        assert testobj.get_checkbox_state(field) == "value from checkbox"
+        assert not testobj.get_checkbox_state(field)
         assert capsys.readouterr().out == "called checkbox.GetValue\n"
 
     def test_set_button_text(self, monkeypatch, capsys):
@@ -1567,7 +1571,7 @@ class TestEditDialogGui:
         assert capsys.readouterr().out == "called Button.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.set_button_text(btn, 'text')
-        assert capsys.readouterr().out == "called Button.SetLabel with arg 'text'\n"
+        assert capsys.readouterr().out == "called Button.SetLabel with args ('text',) {}\n"
 
     def test_get_table_rowcount(self, monkeypatch, capsys):
         """unittest for EditDialogGui.get_table_rowcount
@@ -1721,20 +1725,20 @@ class TestSearchDialogGui:
         monkeypatch.setattr(testee.wx, 'BoxSizer', mockwx.MockBoxSizer)
         testobj = testee.SearchDialogGui('master', 'parent')
         assert capsys.readouterr().out == (
-                "called Dialog.__init__ with args () {'title': ''}\n"
+                "called SearchDialogGui.__init__ with args parent () {'title': ''}\n"
                 "called BoxSizer.__init__ with args (8,)\n"
-                "called dialog.SetSizer with args (vert sizer,)\n"
-                "called dialog.SetAutoLayout with args (True,)\n"
+                "called SearchDialogGui.SetSizer with args (vert sizer,)\n"
+                "called SearchDialogGui.SetAutoLayout with args (True,)\n"
                 f"called vert sizer.Fit with args ({testobj},)\n"
-                "called dialog.Layout with args ()\n")
+                "called SearchDialogGui.Layout with args ()\n")
         testobj = testee.SearchDialogGui('master', 'parent', 'title')
         assert capsys.readouterr().out == (
-                "called Dialog.__init__ with args () {'title': 'title'}\n"
+                "called SearchDialogGui.__init__ with args parent () {'title': 'title'}\n"
                 "called BoxSizer.__init__ with args (8,)\n"
-                "called dialog.SetSizer with args (vert sizer,)\n"
-                "called dialog.SetAutoLayout with args (True,)\n"
+                "called SearchDialogGui.SetSizer with args (vert sizer,)\n"
+                "called SearchDialogGui.SetAutoLayout with args (True,)\n"
                 f"called vert sizer.Fit with args ({testobj},)\n"
-                "called dialog.Layout with args ()\n")
+                "called SearchDialogGui.Layout with args ()\n")
 
     def test_setup_container(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.setup_container
@@ -1746,7 +1750,7 @@ class TestSearchDialogGui:
         assert isinstance(testobj.setup_container(), testee.wx.GridBagSizer)
         assert capsys.readouterr().out == (
                 "called GridSizer.__init__ with args (4, 4) {}\n"
-                "called  sizer.Add with args MockGridSizer (1, 368, 8)\n")
+                "called  sizer.Add with args GridSizer (1, 368, 8)\n")
 
     def test_add_title(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.add_title
@@ -1758,7 +1762,7 @@ class TestSearchDialogGui:
         testobj.add_title(gsizer, 'text', 'row', 'col')
         assert capsys.readouterr().out == (
                 f"called StaticText.__init__ with args ({testobj},) {{'label': 'text'}}\n"
-                "called GridSizer.Add with args MockStaticText (('row', 'col'), (1, 3))\n")
+                "called GridSizer.Add with args StaticText (('row', 'col'), (1, 3))\n")
 
     def test_add_text(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.add_text
@@ -1770,7 +1774,7 @@ class TestSearchDialogGui:
         testobj.add_text(gsizer, 'text', 'row', 'col')
         assert capsys.readouterr().out == (
                 f"called StaticText.__init__ with args ({testobj},) {{'label': 'text'}}\n"
-                "called GridSizer.Add with args MockStaticText (('row', 'col'),) {'flag': 2048}\n")
+                "called GridSizer.Add with args StaticText (('row', 'col'),) {'flag': 2048}\n")
 
     def test_add_lineinput(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.add_lineinput)
@@ -1783,8 +1787,8 @@ class TestSearchDialogGui:
         assert isinstance(result, testee.wx.TextCtrl)
         assert capsys.readouterr().out == (
                 f"called TextCtrl.__init__ with args ({testobj},) {{'size': (120, -1)}}\n"
-                f"called TextCtrl.Bind with args ({testee.wx.EVT_TEXT}, 'callback')\n"
-                "called GridSizer.Add with args MockTextCtrl (('row', 'col'),)\n")
+                f"called TextCtrl.Bind with args ({testee.wx.EVT_TEXT}, 'callback') {{}}\n"
+                "called GridSizer.Add with args TextCtrl (('row', 'col'),)\n")
 
     def test_add_checkbox(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.add_checkbox
@@ -1797,7 +1801,7 @@ class TestSearchDialogGui:
         assert isinstance(result, testee.wx.CheckBox)
         assert capsys.readouterr().out == (
                 f"called CheckBox.__init__ with args ({testobj},) {{'label': 'text'}}\n"
-                "called GridSizer.Add with args MockCheckBox (('row', 'col'), (1, 3))\n")
+                "called GridSizer.Add with args CheckBox (('row', 'col'), (1, 3))\n")
 
     def test_add_description(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.add_description
@@ -1811,8 +1815,8 @@ class TestSearchDialogGui:
         assert capsys.readouterr().out == (
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called StaticText.__init__ with args ({testobj},) {{'label': ''}}\n"
-                "called hori sizer.Add with args MockStaticText ()\n"
-                "called  sizer.Add with args MockBoxSizer (0, 48, 8)\n")
+                "called hori sizer.Add with args StaticText ()\n"
+                "called  sizer.Add with args BoxSizer (0, 48, 8)\n")
 
     def test_add_buttons_to_bottom(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.add_buttons_to_bottom
@@ -1823,9 +1827,10 @@ class TestSearchDialogGui:
         testobj.sizer = mockwx.MockBoxSizer()
         assert capsys.readouterr().out == "called BoxSizer.__init__ with args ()\n"
         testobj.add_buttons_to_bottom()
-        assert capsys.readouterr().out == ("called dialog.CreateButtonSizer with args (20,)\n"
-                                           "called BoxSizer.__init__ with args ()\n"
-                                           "called  sizer.Add with args MockBoxSizer ()\n")
+        assert capsys.readouterr().out == (
+                "called SearchDialogGui.CreateButtonSizer with args (20,)\n"
+                "called BoxSizer.__init__ with args ()\n"
+                "called  sizer.Add with args BoxSizer ()\n")
 
     def test_set_lineinput_value(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.set_lineinput_value
@@ -1834,7 +1839,7 @@ class TestSearchDialogGui:
         assert capsys.readouterr().out == "called TextCtrl.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.set_lineinput_value(field, 'text')
-        assert capsys.readouterr().out == "called text.SetValue with args ('text',)\n"
+        assert capsys.readouterr().out == "called TextCtrl.SetValue with arg `text`\n"
 
     def test_get_lineinput_value(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.get_lineinput_value
@@ -1842,8 +1847,8 @@ class TestSearchDialogGui:
         field = mockwx.MockTextCtrl()
         assert capsys.readouterr().out == "called TextCtrl.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
-        assert testobj.get_lineinput_value(field) == "value from textctrl"
-        assert capsys.readouterr().out == "called text.GetValue\n"
+        assert testobj.get_lineinput_value(field) == "value from TextCtrl"
+        assert capsys.readouterr().out == "called TextCtrl.GetValue\n"
 
     def test_get_checkbox_state(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.get_checkbox_state
@@ -1851,14 +1856,14 @@ class TestSearchDialogGui:
         field = mockwx.MockCheckBox()
         assert capsys.readouterr().out == "called CheckBox.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
-        assert testobj.get_checkbox_state(field) == "value from checkbox"
+        assert not testobj.get_checkbox_state(field)
         assert capsys.readouterr().out == "called checkbox.GetValue\n"
 
     def test_set_focus_to(self, monkeypatch, capsys):
         """unittest for SearchDialogGui.set_focus_to
         """
         widget = mockwx.MockControl()
-        assert capsys.readouterr().out == "called Control.__init__\n"
+        assert capsys.readouterr().out == "called Control.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.set_focus_to(widget)
         assert capsys.readouterr().out == "called Control.SetFocus\n"
@@ -1918,13 +1923,14 @@ class TestAddDialogGui:
         assert testobj.master == 'master'
         assert isinstance(testobj.vbox, testee.wx.BoxSizer)
         assert capsys.readouterr().out == (
-                "called Dialog.__init__ with args () {'title': 'title', 'style': 536877120}\n"
+                "called AddDialogGui.__init__ with args"
+                " parent () {'title': 'title', 'style': 536877120}\n"
                 "called BoxSizer.__init__ with args (8,)\n"
-                "called dialog.SetSizer with args (vert sizer,)\n"
-                "called dialog.SetAutoLayout with args (True,)\n"
+                "called AddDialogGui.SetSizer with args (vert sizer,)\n"
+                "called AddDialogGui.SetAutoLayout with args (True,)\n"
                 f"called vert sizer.Fit with args ({testobj},)\n"
                 f"called vert sizer.SetSizeHints with args ({testobj},)\n"
-                "called dialog.Layout with args ()\n")
+                "called AddDialogGui.Layout with args ()\n")
 
     def test_add_content_section(self, monkeypatch, capsys):
         """unittest for AddDialogGui.add_content_section
@@ -1939,9 +1945,9 @@ class TestAddDialogGui:
         assert capsys.readouterr().out == (
                 f"called StaticBox.__init__ with args ({testobj}, -1) {{}}\n"
                 f"called BoxSizer.__init__ with args ({testobj.frm}, 8)\n"
-                "called  sizer.Add with args MockBoxSizer (0, 112, 15)\n"
+                "called  sizer.Add with args BoxSizer (0, 112, 15)\n"
                 "called GridSizer.__init__ with args (4, 4) {}\n"
-                "called  sizer.Add with args MockGridSizer (0, 240, 10)\n")
+                "called  sizer.Add with args GridSizer (0, 240, 10)\n")
 
     def test_add_text_to_section(self, monkeypatch, capsys):
         """unittest for AddDialogGui.add_text_to_section
@@ -1953,7 +1959,7 @@ class TestAddDialogGui:
         testobj.add_text_to_section(grid, 'text', 'row', 'col')
         assert capsys.readouterr().out == (
                 f"called StaticText.__init__ with args ({testobj},) {{'label': 'text'}}\n"
-                "called GridSizer.Add with args MockStaticText (('row', 'col'),) {'flag': 2048}\n")
+                "called GridSizer.Add with args StaticText (('row', 'col'),) {'flag': 2048}\n")
 
     def test_add_textinput_to_section(self, monkeypatch, capsys):
         """unittest for AddDialogGui.add_textinput_to_section
@@ -1966,13 +1972,13 @@ class TestAddDialogGui:
         assert capsys.readouterr().out == (
                 "called TextCtrl.__init__ with args"
                 f" ({testobj},) {{'size': (250, -1), 'value': ''}}\n"
-                "called GridSizer.Add with args MockTextCtrl (('row', 'col'),)\n")
+                "called GridSizer.Add with args TextCtrl (('row', 'col'),)\n")
         testobj.add_textinput_to_section(grid, 'row', 'col', 'xx', 10, 'callback')
         assert capsys.readouterr().out == (
                 "called TextCtrl.__init__ with args"
                 f" ({testobj},) {{'size': (10, -1), 'value': 'xx'}}\n"
-                f"called TextCtrl.Bind with args ({testee.wx.EVT_TEXT}, 'callback')\n"
-                "called GridSizer.Add with args MockTextCtrl (('row', 'col'),)\n")
+                f"called TextCtrl.Bind with args ({testee.wx.EVT_TEXT}, 'callback') {{}}\n"
+                "called GridSizer.Add with args TextCtrl (('row', 'col'),)\n")
 
     def test_add_button_line_to_section(self, monkeypatch, capsys):
         """unittest for AddDialogGui.add_button_line_to_section
@@ -1985,17 +1991,17 @@ class TestAddDialogGui:
         testobj.add_button_line_to_section(grid, 'row', [])
         assert capsys.readouterr().out == (
                 "called BoxSizer.__init__ with args (4,)\n"
-                "called GridSizer.Add with args MockBoxSizer (('row', 0), (1, 2), 256)\n")
+                "called GridSizer.Add with args BoxSizer (('row', 0), (1, 2), 256)\n")
         testobj.add_button_line_to_section(grid, 'row', [('xx', 'callback1'), ('yy', 'callback2')])
         assert capsys.readouterr().out == (
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called Button.__init__ with args ({testobj},) {{'label': 'xx'}}\n"
                 f"called Button.Bind with args ({testee.wx.EVT_BUTTON}, 'callback1') {{}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 2)\n"
+                "called hori sizer.Add with args Button (0, 8432, 2)\n"
                 f"called Button.__init__ with args ({testobj},) {{'label': 'yy'}}\n"
                 f"called Button.Bind with args ({testee.wx.EVT_BUTTON}, 'callback2') {{}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 2)\n"
-                "called GridSizer.Add with args MockBoxSizer (('row', 0), (1, 2), 256)\n")
+                "called hori sizer.Add with args Button (0, 8432, 2)\n"
+                "called GridSizer.Add with args BoxSizer (('row', 0), (1, 2), 256)\n")
 
     def test_add_spinbox_to_section(self, monkeypatch, capsys):
         """unittest for AddDialogGui.add_spinbox_to_section
@@ -2010,15 +2016,15 @@ class TestAddDialogGui:
                 f"called SpinCtrl.__init__ with args ({testobj},) {{}}\n"
                 # "called SpinCtrl.SetMax with args (0,)\n"
                 "called SpinCtrl.SetValue with args (0,)\n"
-                "called GridSizer.Add with args MockSpinCtrl (('row', 'col'),)\n")
+                "called GridSizer.Add with args SpinCtrl (('row', 'col'),)\n")
         result = testobj.add_spinbox_to_section(grid, 'row', 'col', 10, 1, 'callback')
         assert isinstance(result, testee.wx.SpinCtrl)
         assert capsys.readouterr().out == (
                 f"called SpinCtrl.__init__ with args ({testobj},) {{}}\n"
                 "called SpinCtrl.SetMax with args (10,)\n"
                 "called SpinCtrl.SetValue with args (1,)\n"
-                f"called SpinCtrl.bind with args ({testee.wx.EVT_SPINCTRL}, 'callback')\n"
-                "called GridSizer.Add with args MockSpinCtrl (('row', 'col'),)\n")
+                f"called SpinCtrl.Bind with args ({testee.wx.EVT_SPINCTRL}, 'callback') {{}}\n"
+                "called GridSizer.Add with args SpinCtrl (('row', 'col'),)\n")
 
     def test_add_combobox_to_section(self, monkeypatch, capsys):
         """unittest for AddDialogGui.add_combobox_to_section
@@ -2031,14 +2037,14 @@ class TestAddDialogGui:
         assert isinstance(result, testee.wx.ComboBox)
         assert capsys.readouterr().out == (
                 f"called ComboBox.__init__ with args ({testobj},) {{'style': 32, 'choices': []}}\n"
-                "called GridSizer.Add with args MockComboBox (('row', 'col'),)\n")
+                "called GridSizer.Add with args ComboBox (('row', 'col'),)\n")
         result = testobj.add_combobox_to_section(grid, 'row', 'col', ['xx', 'yy'], 'callback')
         assert isinstance(result, testee.wx.ComboBox)
         assert capsys.readouterr().out == (
                 "called ComboBox.__init__ with args"
                 f" ({testobj},) {{'style': 32, 'choices': ['xx', 'yy']}}\n"
                 f"called ComboBox.Bind with args ({testee.wx.EVT_COMBOBOX}, 'callback') {{}}\n"
-                "called GridSizer.Add with args MockComboBox (('row', 'col'),)\n")
+                "called GridSizer.Add with args ComboBox (('row', 'col'),)\n")
 
     def test_add_checkbox_to_section(self, monkeypatch, capsys):
         """unittest for AddDialogGui.add_checkbox_to_section
@@ -2052,7 +2058,7 @@ class TestAddDialogGui:
         assert capsys.readouterr().out == (
                 f"called CheckBox.__init__ with args ({testobj},) {{'label': 'text'}}\n"
                 "called GridSizer.Add with args"
-                " MockCheckBox (('row', 'col'),) {'flag': 240, 'border': 5}\n")
+                " CheckBox (('row', 'col'),) {'flag': 240, 'border': 5}\n")
         result = testobj.add_checkbox_to_section(grid, 'row', 'col', 'text', True, 'callback')
         assert isinstance(result, testee.wx.CheckBox)
         assert capsys.readouterr().out == (
@@ -2060,7 +2066,7 @@ class TestAddDialogGui:
                 "called checkbox.SetValue with args (True,)\n"
                 f"called CheckBox.Bind with args ({testee.wx.EVT_CHECKBOX}, 'callback') {{}}\n"
                 "called GridSizer.Add with args"
-                " MockCheckBox (('row', 'col'),) {'flag': 240, 'border': 5}\n")
+                " CheckBox (('row', 'col'),) {'flag': 240, 'border': 5}\n")
 
     def test_add_table_to_section(self, monkeypatch, capsys):
         """unittest for AddDialogGui.add_table_to_section
@@ -2078,7 +2084,7 @@ class TestAddDialogGui:
                 "called Grid.CreateGrid with args (0, 0)\n"
                 "called Grid.SetRowLabelSize with args (12,)\n"
                 "called Grid.SetRowLabelValue with args (0, '')\n"
-                "called GridSizer.Add with args MockGrid (('row', 0), (1, 2), 8192)\n")
+                "called GridSizer.Add with args Grid (('row', 0), (1, 2), 8192)\n")
         result = testobj.add_table_to_section(grid, 'row', 1, ['xx', 'yy'], 'callback')
         assert isinstance(result, testee.wxgrid.Grid)
         assert capsys.readouterr().out == (
@@ -2089,11 +2095,15 @@ class TestAddDialogGui:
             "called Grid.SetColLabelValue with args (1, 'yy')\n"
             "called Grid.SetRowLabelSize with args (12,)\n"
             "called Grid.SetRowLabelValue with args (0, '')\n"
-            f"called Grid.Bind with args ({testee.wxgrid.EVT_GRID_LABEL_LEFT_CLICK}, 'callback')\n"
-            f"called Grid.Bind with args ({testee.wxgrid.EVT_GRID_LABEL_LEFT_DCLICK}, 'callback')\n"
-            f"called Grid.Bind with args ({testee.wxgrid.EVT_GRID_LABEL_RIGHT_CLICK}, 'callback')\n"
-            f"called Grid.Bind with args ({testee.wxgrid.EVT_GRID_LABEL_RIGHT_DCLICK}, 'callback')\n"
-            "called GridSizer.Add with args MockGrid (('row', 0), (1, 2), 8192)\n")
+            "called Grid.Bind with args"
+            f" ({testee.wxgrid.EVT_GRID_LABEL_LEFT_CLICK}, 'callback') {{}}\n"
+            "called Grid.Bind with args"
+            f" ({testee.wxgrid.EVT_GRID_LABEL_LEFT_DCLICK}, 'callback') {{}}\n"
+            "called Grid.Bind with args"
+            f" ({testee.wxgrid.EVT_GRID_LABEL_RIGHT_CLICK}, 'callback') {{}}\n"
+            "called Grid.Bind with args"
+            f" ({testee.wxgrid.EVT_GRID_LABEL_RIGHT_DCLICK}, 'callback') {{}}\n"
+            "called GridSizer.Add with args Grid (('row', 0), (1, 2), 8192)\n")
 
     def test_add_buttons_to_bottom(self, monkeypatch, capsys):
         """unittest for AddDialogGui.add_buttons_to_bottom
@@ -2109,29 +2119,29 @@ class TestAddDialogGui:
         assert capsys.readouterr().out == (
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called Button.__init__ with args ({testobj},) {{'id': 5003}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 2)\n"
+                "called hori sizer.Add with args Button (0, 8432, 2)\n"
                 f"called Button.__init__ with args ({testobj},) {{'id': 5101}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 2)\n"
-                "called dialog.SetAffirmativeId with args (5003,)\n"
-                "called  sizer.Add with args MockBoxSizer (0, 2480, 20)\n")
+                "called hori sizer.Add with args Button (0, 8432, 2)\n"
+                "called AddDialogGui.SetAffirmativeId with args (5003,)\n"
+                "called  sizer.Add with args BoxSizer (0, 2480, 20)\n")
         testobj.add_buttons_to_bottom(extra=('xx', 'callback'))
         assert capsys.readouterr().out == (
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called Button.__init__ with args ({testobj},) {{'id': 5003}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 2)\n"
+                "called hori sizer.Add with args Button (0, 8432, 2)\n"
                 f"called Button.__init__ with args ({testobj},) {{'label': 'xx'}}\n"
                 f"called Button.Bind with args ({testee.wx.EVT_BUTTON}, 'callback') {{}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 2)\n"
+                "called hori sizer.Add with args Button (0, 8432, 2)\n"
                 f"called Button.__init__ with args ({testobj},) {{'id': 5101}}\n"
-                "called hori sizer.Add with args MockButton (0, 8432, 2)\n"
-                "called dialog.SetAffirmativeId with args (5003,)\n"
-                "called  sizer.Add with args MockBoxSizer (0, 2480, 20)\n")
+                "called hori sizer.Add with args Button (0, 8432, 2)\n"
+                "called AddDialogGui.SetAffirmativeId with args (5003,)\n"
+                "called  sizer.Add with args BoxSizer (0, 2480, 20)\n")
 
     def test_set_focus_to(self, monkeypatch, capsys):
         """unittest for AddDialogGui.set_focus_to
         """
         widget = mockwx.MockControl()
-        assert capsys.readouterr().out == "called Control.__init__\n"
+        assert capsys.readouterr().out == "called Control.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.set_focus_to(widget)
         assert capsys.readouterr().out == "called Control.SetFocus\n"
@@ -2142,8 +2152,8 @@ class TestAddDialogGui:
         field = mockwx.MockTextCtrl()
         assert capsys.readouterr().out == "called TextCtrl.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
-        assert testobj.get_textinput_value(field) == "value from textctrl"
-        assert capsys.readouterr().out == "called text.GetValue\n"
+        assert testobj.get_textinput_value(field) == "value from TextCtrl"
+        assert capsys.readouterr().out == "called TextCtrl.GetValue\n"
 
     def test_set_textinput_value(self, monkeypatch, capsys):
         """unittest for AddDialogGui.set_textinput_value
@@ -2152,7 +2162,7 @@ class TestAddDialogGui:
         assert capsys.readouterr().out == "called TextCtrl.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.set_textinput_value(field, 'value')
-        assert capsys.readouterr().out == "called text.SetValue with args ('value',)\n"
+        assert capsys.readouterr().out == "called TextCtrl.SetValue with arg `value`\n"
 
     def test_get_combobox_text(self, monkeypatch, capsys):
         """unittest for AddDialogGui.get_combobox_text
@@ -2160,8 +2170,8 @@ class TestAddDialogGui:
         cb = mockwx.MockComboBox()
         assert capsys.readouterr().out == "called ComboBox.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
-        assert testobj.get_combobox_text(cb) == "value from combobox"
-        assert capsys.readouterr().out == "called combobox.GetValue\n"
+        assert testobj.get_combobox_text(cb) == "value from ComboBox"
+        assert capsys.readouterr().out == "called ComboBox.GetValue\n"
 
     def test_get_spinbox_value(self, monkeypatch, capsys):
         """unittest for AddDialogGui.get_spinbox_value
@@ -2178,7 +2188,7 @@ class TestAddDialogGui:
         cb = mockwx.MockCheckBox()
         assert capsys.readouterr().out == "called CheckBox.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
-        assert testobj.get_checkbox_state(cb) == "value from checkbox"
+        assert not testobj.get_checkbox_state(cb)
         assert capsys.readouterr().out == "called checkbox.IsChecked\n"
 
     def test_get_table_columncount(self, monkeypatch, capsys):
@@ -2287,7 +2297,7 @@ class TestAddDialogGui:
         """unittest for AddDialogGui.enable_widget
         """
         widget = mockwx.MockControl()
-        assert capsys.readouterr().out == "called Control.__init__\n"
+        assert capsys.readouterr().out == "called Control.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.enable_widget(widget, False)
         assert capsys.readouterr().out == "called Control.Enable with arg False\n"
@@ -2330,14 +2340,14 @@ class TestScrolledTextDialogGui:
         testobj = testee.ScrolledTextDialogGui('parent', 'title')
         assert isinstance(testobj.vbox, testee.wx.BoxSizer)
         assert capsys.readouterr().out == (
-                "called Dialog.__init__ with args"
-                " () {'title': 'title', 'size': (800, 600), 'style': 536877120}\n"
+                "called ScrolledTextDialogGui.__init__ with args"
+                " parent () {'title': 'title', 'size': (800, 600), 'style': 536877120}\n"
                 "called BoxSizer.__init__ with args (8,)\n"
-                "called dialog.SetSizer with args (vert sizer,)\n"
-                "called dialog.SetAutoLayout with args (True,)\n"
+                "called ScrolledTextDialogGui.SetSizer with args (vert sizer,)\n"
+                "called ScrolledTextDialogGui.SetAutoLayout with args (True,)\n"
                 # f"called vert sizer.Fit with args ({testobj},)\n"
                 # f"called vert sizer.SetSizeHints with args ({testobj},)\n"
-                "called dialog.Layout with args ()\n")
+                "called ScrolledTextDialogGui.Layout with args ()\n")
 
     def test_add_top_label(self, monkeypatch, capsys):
         """unittest for ScrolledTextDialogGui.add_top_label
@@ -2352,8 +2362,8 @@ class TestScrolledTextDialogGui:
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called StaticText.__init__ with args ({testobj},) {{}}\n"
                 "called StaticText.SetLabel with args ('text',) {}\n"
-                "called hori sizer.Add with args MockStaticText (0, 16, 10)\n"
-                "called  sizer.Add with args MockBoxSizer ()\n")
+                "called hori sizer.Add with args StaticText (0, 16, 10)\n"
+                "called  sizer.Add with args BoxSizer ()\n")
 
     def test_add_text_area(self, monkeypatch, capsys):
         """unittest for ScrolledTextDialogGui.add_text_area
@@ -2367,8 +2377,8 @@ class TestScrolledTextDialogGui:
         assert capsys.readouterr().out == (
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called TextCtrl.__init__ with args ({testobj},) {{'style': 48}}\n"
-                "called hori sizer.Add with args MockTextCtrl (1, 8240, 10)\n"
-                "called  sizer.Add with args MockBoxSizer (1, 8192)\n")
+                "called hori sizer.Add with args TextCtrl (1, 8240, 10)\n"
+                "called  sizer.Add with args BoxSizer (1, 8192)\n")
 
     def test_add_bottom_buttons(self, monkeypatch, capsys):
         """unittest for ScrolledTextDialogGui.add_bottom_buttons
@@ -2384,20 +2394,20 @@ class TestScrolledTextDialogGui:
         assert capsys.readouterr().out == ("called BoxSizer.__init__ with args (4,)\n"
                                            "called hori sizer.AddStretchSpacer\n"
                                            "called hori sizer.AddStretchSpacer\n"
-                                           "called  sizer.Add with args MockBoxSizer (0, 2304)\n")
+                                           "called  sizer.Add with args BoxSizer (0, 2304)\n")
         testobj.add_bottom_buttons([('xx', 'callback1'), ('yy', 'callback2')])
         assert capsys.readouterr().out == (
                 "called BoxSizer.__init__ with args (4,)\n"
                 "called hori sizer.AddStretchSpacer\n"
                 f"called Button.__init__ with args ({testobj},) {{'label': 'xx'}}\n"
                 "called Button.GetId\n"
-                "called dialog.SetAffirmativeId with args ('id',)\n"
-                "called hori sizer.Add with args MockButton ()\n"
+                "called ScrolledTextDialogGui.SetAffirmativeId with args ('id',)\n"
+                "called hori sizer.Add with args Button ()\n"
                 f"called Button.__init__ with args ({testobj},) {{'label': 'yy'}}\n"
                 f"called Button.Bind with args ({testee.wx.EVT_BUTTON}, 'callback2') {{}}\n"
-                "called hori sizer.Add with args MockButton ()\n"
+                "called hori sizer.Add with args Button ()\n"
                 "called hori sizer.AddStretchSpacer\n"
-                "called  sizer.Add with args MockBoxSizer (0, 2304)\n")
+                "called  sizer.Add with args BoxSizer (0, 2304)\n")
 
     def test_set_textarea_contents(self, monkeypatch, capsys):
         """unittest for ScrolledTextDialogGui.set_textarea_contents
@@ -2406,7 +2416,7 @@ class TestScrolledTextDialogGui:
         assert capsys.readouterr().out == "called TextCtrl.__init__ with args () {}\n"
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.set_textarea_contents(textfield, 'data')
-        assert capsys.readouterr().out == "called text.SetValue with args ('data',)\n"
+        assert capsys.readouterr().out == "called TextCtrl.SetValue with arg `data`\n"
 
     def test_close(self, monkeypatch, capsys):
         """unittest for ScrolledTextDialogGui.close
@@ -2414,7 +2424,7 @@ class TestScrolledTextDialogGui:
         monkeypatch.setattr(testee.wx.Dialog, 'Close', mockwx.MockDialog.Close)
         testobj = self.setup_testobj(monkeypatch, capsys)
         testobj.close()
-        assert capsys.readouterr().out == "called dialog.Close\n"
+        assert capsys.readouterr().out == "called ScrolledTextDialogGui.Close with arg False\n"
 
 
 class TestCodeViewDialogGui:
@@ -2448,14 +2458,15 @@ class TestCodeViewDialogGui:
         assert isinstance(testobj.vbox, testee.wx.BoxSizer)
         assert capsys.readouterr().out == (
                 # "called Dialog.__init__ with args () {'title': 'title', 'size': (600, 400)}\n"
-                "called Dialog.__init__ with args () {'title': 'title', 'style': 536877120}\n"
+                "called CodeViewDialogGui.__init__ with args"
+                " parent () {'title': 'title', 'style': 536877120}\n"
                 "called BoxSizer.__init__ with args (8,)\n"
-                "called dialog.SetSizer with args (vert sizer,)\n"
-                "called dialog.SetAutoLayout with args (True,)\n"
+                "called CodeViewDialogGui.SetSizer with args (vert sizer,)\n"
+                "called CodeViewDialogGui.SetAutoLayout with args (True,)\n"
                 f"called vert sizer.Fit with args ({testobj},)\n"
                 f"called vert sizer.SetSizeHints with args ({testobj},)\n"
-                "called dialog.SetMinSize with args ((800, 600),)\n"
-                "called dialog.Layout with args ()\n")
+                "called CodeViewDialogGui.SetMinSize with args ((800, 600),)\n"
+                "called CodeViewDialogGui.Layout with args ()\n")
 
     def test_add_top_message(self, monkeypatch, capsys):
         """unittest for CodeViewDialogGui.add_top_message
@@ -2469,8 +2480,8 @@ class TestCodeViewDialogGui:
         assert capsys.readouterr().out == (
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called StaticText.__init__ with args ({testobj},) {{'label': 'text'}}\n"
-                "called hori sizer.Add with args MockStaticText (1, 16, 10)\n"
-                "called  sizer.Add with args MockBoxSizer ()\n")
+                "called hori sizer.Add with args StaticText (1, 16, 10)\n"
+                "called  sizer.Add with args BoxSizer ()\n")
 
     def test_add_content_area(self, monkeypatch, capsys):
         """unittest for CodeViewDialogGui.add_content_area
@@ -2486,8 +2497,8 @@ class TestCodeViewDialogGui:
                 f"called Editor.__init__ with args ({testobj},) {{}}\n"
                 "called editor.SetText with arg `data`\n"
                 "called editor.SetReadOnly with arg `True`\n"
-                "called hori sizer.Add with args MockEditor (1, 8432, 10)\n"
-                "called  sizer.Add with args MockBoxSizer (1, 8192)\n")
+                "called hori sizer.Add with args Editor (1, 8432, 10)\n"
+                "called  sizer.Add with args BoxSizer (1, 8192)\n")
 
     def test_add_bottom_button(self, monkeypatch, capsys):
         """unittest for CodeViewDialogGui.add_bottom_button
@@ -2504,9 +2515,9 @@ class TestCodeViewDialogGui:
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called Button.__init__ with args ({testobj},) {{'label': '&Done'}}\n"
                 "called Button.GetId\n"
-                "called dialog.SetAffirmativeId with args ('id',)\n"
-                "called hori sizer.Add with args MockButton ()\n"
-                "called  sizer.Add with args MockBoxSizer (0, 2304)\n")
+                "called CodeViewDialogGui.SetAffirmativeId with args ('id',)\n"
+                "called hori sizer.Add with args Button ()\n"
+                "called  sizer.Add with args BoxSizer (0, 2304)\n")
 
     def _test_setup_text(self, monkeypatch, capsys):
         """unittest for CodeViewDialogGui.setup_text
