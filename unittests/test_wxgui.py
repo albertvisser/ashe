@@ -2337,7 +2337,7 @@ class TestScrolledTextDialogGui:
         monkeypatch.setattr(testee.wx.Dialog, 'SetAutoLayout', mockwx.MockDialog.SetAutoLayout)
         monkeypatch.setattr(testee.wx.Dialog, 'Layout', mockwx.MockDialog.Layout)
         monkeypatch.setattr(testee.wx, 'BoxSizer', mockwx.MockBoxSizer)
-        testobj = testee.ScrolledTextDialogGui('parent', 'title')
+        testobj = testee.ScrolledTextDialogGui('master', 'parent', 'title')
         assert isinstance(testobj.vbox, testee.wx.BoxSizer)
         assert capsys.readouterr().out == (
                 "called ScrolledTextDialogGui.__init__ with args"
@@ -2495,6 +2495,11 @@ class TestCodeViewDialogGui:
         assert capsys.readouterr().out == (
                 "called BoxSizer.__init__ with args (4,)\n"
                 f"called Editor.__init__ with args ({testobj},) {{}}\n"
+                "called editor.SetMarginWidth with args (0, 40)\n"
+                "called editor.SetMarginType with args (0, 1)\n"
+                "called editor.SetMarginBackground with args (0, wx.Colour(240, 240, 240, 255))\n"
+                "called editor.SetWrapMode with args (1,)\n"
+                "called editor.SetLexer with args (4,)\n"
                 "called editor.SetText with arg `data`\n"
                 "called editor.SetReadOnly with arg `True`\n"
                 "called hori sizer.Add with args Editor (1, 8432, 10)\n"

@@ -6934,14 +6934,14 @@ class TestScrolledTextDialog:
         parent = types.SimpleNamespace(gui='EditorGui', do_validate=mock_validate)
         testobj = testee.ScrolledTextDialog(parent)
         assert capsys.readouterr().out == (
-                "called ScrolledTextDialogGui.__init__ with args ('EditorGui', '')\n"
+                f"called ScrolledTextDialogGui.__init__ with args ({testobj}, 'EditorGui', '')\n"
                 "called ScrolledTextDialogGui.add_top_label with arg ''\n"
                 "called ScrolledTextDialogGui.add_text_area\n"
                 "called ScrolledTextDialogGui.add_bottom_buttons with args"
                 f" ([('&Done', {testobj.gui.close})],)\n")
         testobj = testee.ScrolledTextDialog(parent, title='xxx', htmlfile='qqq')
         assert capsys.readouterr().out == (
-                "called ScrolledTextDialogGui.__init__ with args ('EditorGui', 'xxx')\n"
+                f"called ScrolledTextDialogGui.__init__ with args ({testobj}, 'EditorGui', 'xxx')\n"
                 "called ScrolledTextDialogGui.add_top_label with arg ''\n"
                 "called ScrolledTextDialogGui.add_text_area\n"
                 "called ScrolledTextDialogGui.add_bottom_buttons with args"
@@ -6950,7 +6950,7 @@ class TestScrolledTextDialog:
                 "called Editor.do_validate with arg 'qqq'\n")
         testobj = testee.ScrolledTextDialog(parent, title='xxx', data='yyy')
         assert capsys.readouterr().out == (
-                "called ScrolledTextDialogGui.__init__ with args ('EditorGui', 'xxx')\n"
+                f"called ScrolledTextDialogGui.__init__ with args ({testobj}, 'EditorGui', 'xxx')\n"
                 "called ScrolledTextDialogGui.add_top_label with arg ''\n"
                 "called ScrolledTextDialogGui.add_text_area\n"
                 "called ScrolledTextDialogGui.add_bottom_buttons with args"
@@ -6959,7 +6959,7 @@ class TestScrolledTextDialog:
                 " ('textfield', 'yyy')\n")
         testobj = testee.ScrolledTextDialog(parent, title='xxx', fromdisk=True)
         assert capsys.readouterr().out == (
-                "called ScrolledTextDialogGui.__init__ with args ('EditorGui', 'xxx')\n"
+                f"called ScrolledTextDialogGui.__init__ with args ({testobj}, 'EditorGui', 'xxx')\n"
                 "called ScrolledTextDialogGui.add_top_label with arg"
                 " 'Validation results are for the file on disk\n"
                 "some errors/warnings may already have been corrected by BeautifulSoup\n"

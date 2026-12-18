@@ -2405,7 +2405,7 @@ class TestScrolledTextDialogGui:
         monkeypatch.setattr(testee.qtw.QDialog, 'setLayout', mockqtw.MockDialog.setLayout)
         monkeypatch.setattr(testee.qtw, 'QVBoxLayout', mockqtw.MockVBoxLayout)
         parent = types.SimpleNamespace(appicon='icon')
-        testobj = testee.ScrolledTextDialogGui(parent, 'title')
+        testobj = testee.ScrolledTextDialogGui('master', parent, 'title')
         assert isinstance(testobj.vbox, testee.qtw.QVBoxLayout)
         assert capsys.readouterr().out == (
                 "called ScrolledTextDialogGui.__init__ with args namespace(appicon='icon') () {}\n"

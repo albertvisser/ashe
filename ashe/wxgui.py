@@ -972,7 +972,8 @@ class ScrolledTextDialogGui(wx.Dialog):
 
     aanroepen met show() om openhouden tijdens aanpassen mogelijk te maken
     """
-    def __init__(self, parent, title):
+    def __init__(self, master, parent, title):
+        self.master = master
         super().__init__(parent, title=title, size=(800, 600),
                          style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         self.vbox = wx.BoxSizer(wx.VERTICAL)
@@ -1049,12 +1050,13 @@ class CodeViewDialogGui(wx.Dialog):
     def add_content_area(self, data):
         "define the space for the main content"
         hbox = wx.BoxSizer(wx.HORIZONTAL)
-        text = wxstc.StyledTextCtrl(self)
-        # self.setup_text()
-        text.SetText(data)
-        text.SetReadOnly(True)
-        hbox.Add(text, 1, wx.EXPAND | wx.ALL, 10)
-        self.text = text   # alleen voor unittest
+        self.text = wxstc.StyledTextCtrl(self)
+        self.setup_text()
+        self.text.SetText(data)
+        # syntax highlighting is kennelijk niet automatisch
+        # zie NoteTree en SciteHTMLOptions voor hoe dat te doen
+        self.text.SetReadOnly(True)
+        hbox.Add(self.text, 1, wx.EXPAND | wx.ALL, 10)
         self.vbox.Add(hbox, 1, wx.EXPAND)
 
     def add_bottom_button(self):
@@ -1080,20 +1082,21 @@ class CodeViewDialogGui(wx.Dialog):
         # # Margin 0 is used for line numbers
         # fontmetrics = gui.QFontMetrics(font)
         # self.text.setMarginsFont(font)
-        # self.text.setMarginWidth(0, fontmetrics.width("00000"))
-        # self.text.setMarginLineNumbers(0, True)
-        # self.text.setMarginsBackgroundColor(gui.QColor("#cccccc"))
+        self.text.SetMarginWidth(0, 40)
+        self.text.SetMarginType(0, wxstc.STC_MARGIN_NUMBER)
+        self.text.SetMarginBackground(0, wx.Colour(240, 240, 240))
 
         # # Enable brace matching, auto-indent, code-folding
-        # self.text.setBraceMatching(sci.QsciScintilla.SloppyBraceMatch)
-        # self.text.setAutoIndent(True)
-        # self.text.setFolding(sci.QsciScintilla.PlainFoldStyle)
+        # self.text.SetBraceMatching(sci.QsciScintilla.SloppyBraceMatch)
+        # self.text.SetAutoIndent(True)
+        # self.text.SetFolding(sci.QsciScintilla.PlainFoldStyle)
+        self.text.SetWrapMode(wxstc.STC_WRAP_WORD)
 
         # # Current line visible with special background color
-        # self.text.setCaretLineVisible(True)
-        # self.text.setCaretLineBackgroundColor(gui.QColor("#ffe4e4"))
+        # self.text.SetCaretLineVisible(True)
+        # self.text.SetCaretLineBackgroundColor(gui.QColor("#ffe4e4"))
 
         # # Set HTML lexer
         # lexer = sci.QsciLexerHTML()
         # lexer.setDefaultFont(font)
-        # self.text.setLexer(lexer)
+        self.text.SetLexer(wxstc.STC_LEX_HTML)

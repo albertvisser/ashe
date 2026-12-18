@@ -2354,16 +2354,13 @@ class ScrolledTextDialog:
     """
     def __init__(self, parent, title='', data='', htmlfile='', fromdisk=False):
         self.htmlfile = htmlfile
-        # print(self)
-        self.gui = gui.ScrolledTextDialogGui(parent.gui, title)
-        # print(self.gui)
+        self.gui = gui.ScrolledTextDialogGui(self, parent.gui, title)
         self.gui.add_top_label(VAL_MESSAGE if fromdisk else '')
         textfield = self.gui.add_text_area()
         buttondefs = [('&Done', self.gui.close)]
         if htmlfile:
             buttondefs.append(('&View submitted source', self.show_source))
         self.gui.add_bottom_buttons(buttondefs)
-        # breakpoint()
         if htmlfile:
             data = parent.do_validate(htmlfile)
         if data:
@@ -2371,14 +2368,11 @@ class ScrolledTextDialog:
 
     def show_source(self, *args):
         "start viewing html source"
-        # print('called ScrolledTextDialog.show_source with args', args)
         with open(self.htmlfile) as f_in:
             data = ''.join(list(f_in))
-        # print(self.htmlfile, data)
         if data:
             dlg = CodeViewDialog(self, "Submitted source", data=data)
             self.dlg = dlg  # alleen t.b.v. unittest
-            # dlg.gui.show()  # Show(Modal)() in het geval van wx
             gui.show_dialog(dlg)
 
 

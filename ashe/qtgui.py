@@ -979,7 +979,8 @@ class ScrolledTextDialogGui(qtw.QDialog):
 
     aanroepen met show() om openhouden tijdens aanpassen mogelijk te maken
     """
-    def __init__(self, parent, title):
+    def __init__(self, master, parent, title):
+        self.master = master
         super().__init__(parent)
         self.setWindowTitle(title)
         self.setWindowIcon(parent.appicon)
@@ -1006,18 +1007,14 @@ class ScrolledTextDialogGui(qtw.QDialog):
 
     def add_bottom_buttons(self, buttondefs):
         "add one or more action buttons"
-        # breakpoint()
-        # print('called ScrolledTextDialogGui.add_bottom_buttons with arg', buttondefs)
         hbox = qtw.QHBoxLayout()
         hbox.addStretch()
         # first = True
+        # self._buttons = []
+        # self._callbacks = []
         for text, callback in buttondefs:
             button = qtw.QPushButton(text, self)
-            # print(f'called clicked.connect with arg {callback} on button {button} with text {text}')
             button.clicked.connect(callback)
-            # if first:
-            #     button.setDefault(True)
-            #     first = False
             hbox.addWidget(button)
         hbox.addStretch()
         self.vbox.addLayout(hbox)
@@ -1092,6 +1089,7 @@ class CodeViewDialogGui(qtw.QDialog):
         textfield.setBraceMatching(qsc.QsciScintilla.BraceMatch.SloppyBraceMatch)
         textfield.setAutoIndent(True)
         textfield.setFolding(qsc.QsciScintilla.FoldStyle.PlainFoldStyle)
+        textfield.setWrapMode(qsc.QsciScintilla.WrapMode.WrapWord)
 
         # Current line visible with special background color
         textfield.setCaretLineVisible(True)
